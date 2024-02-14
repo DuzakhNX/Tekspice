@@ -7,7 +7,7 @@
 
 #ifndef OR_HPP_
 #define OR_HPP_
-#include "./IComponent.hpp"
+#include "../IComponent.hpp"
 
 namespace nts
 {

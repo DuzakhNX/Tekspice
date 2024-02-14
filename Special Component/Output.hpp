@@ -7,7 +7,7 @@
 
 #ifndef OUTPUT_HPP_
 #define OUTPUT_HPP_
-#include "./IComponent.hpp"
+#include "../IComponent.hpp"
 
 namespace nts
 {
@@ -22,6 +22,7 @@ namespace nts
     private:
         std::string name;
         Tristate value;
+        Pin set[1];
     };
 }
 

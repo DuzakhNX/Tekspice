@@ -8,7 +8,12 @@
 #ifndef FACTORY_HPP_
 #define FACTORY_HPP_
 #include <memory>
-#include "IComponent.hpp"
+#include "../IComponent.hpp"
+#include "../Special Component/Input.hpp"
+#include "../Special Component/Output.hpp"
+#include "../Special Component/Clock.hpp"
+#include "../Special Component/True.hpp"
+#include "../Special Component/False.hpp"
 
 namespace nts
 {

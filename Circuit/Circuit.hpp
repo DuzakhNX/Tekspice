@@ -10,8 +10,9 @@
 
 #include <map>
 #include <memory>
-#include "./IComponent.hpp"
-#include "./Factory/Factory.hpp"
+#include "../IComponent.hpp"
+#include "../Factory/Factory.hpp"
+#include "../Special Component/Output.hpp"
 
 namespace nts
 {
@@ -22,12 +23,12 @@ namespace nts
         ~Circuit();
         void setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin) override;
         void addComponent(const std::string &, const std::string &);
-        Tristate compute(std::size_t) override;
         void simulate(std::size_t) override;
 
     private:
         std::map<std::string, std::unique_ptr<IComponent>> components;
         Factory factory;
+        Output *out;
     };
 }
 

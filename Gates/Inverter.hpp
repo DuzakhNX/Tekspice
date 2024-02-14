@@ -7,7 +7,7 @@
 
 #ifndef INVERTER_HPP_
 #define INVERTER_HPP_
-#include "./IComponent.hpp"
+#include "../IComponent.hpp"
 
 namespace nts
 {

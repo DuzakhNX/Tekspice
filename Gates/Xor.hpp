@@ -7,7 +7,7 @@
 
 #ifndef XOR_HPP_
 #define XOR_HPP_
-#include "./IComponent.hpp"
+#include "../IComponent.hpp"
 
 namespace nts
 {

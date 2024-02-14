@@ -7,7 +7,7 @@
 
 #ifndef NOR_HPP_
 #define NOR_HPP_
-#include "./IComponent.hpp"
+#include "../IComponent.hpp"
 
 namespace nts
 {

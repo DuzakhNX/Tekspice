@@ -7,7 +7,7 @@
 
 #ifndef INPUT_HPP_
 #define INPUT_HPP_
-#include "./IComponent.hpp"
+#include "../IComponent.hpp"
 
 namespace nts
 {
@@ -19,10 +19,12 @@ namespace nts
         void setLink(std::size_t, IComponent &other, std::size_t) override;
         void setValue(Tristate);
         Tristate compute(std::size_t) override;
+        virtual void simulate(std::size_t);
 
     private:
         std::string name;
         Tristate value;
+        Pin set[1];
     };
 }
 

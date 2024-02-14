@@ -7,10 +7,25 @@
 
 #include "Output.hpp"
 
-nts::Output::Output(const std::string &)
+nts::Output::Output(const std::string &nom) : name(nom), value(Undefined)
 {
 }
 
 nts::Output::~Output()
 {
+}
+
+void nts::Output::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
+{
+    if ((pin - 1) != 0)
+        exit(84);
+    set[0].pin = std::make_pair(&other, otherPin);
+}
+
+nts::Tristate nts::Output::compute(std::size_t pin)
+{
+    if ((pin - 1) != 0)
+        exit(84);
+    this->value = set[0].pin.first->compute(set[0].pin.second);
+    return this->value;
 }
