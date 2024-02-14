@@ -118,14 +118,14 @@ void parse(const std::string &file)
         if (recongnize_scomp(line) != "no match")
         {
             std::cout << line.find(" ") << "   ";
-            line = line.substr(line.find(" "));
-            std::cout << "found" << line << "------->>" << remove_unwanted(line, ' ') << std::endl;
+            //line = line.substr(line.find(" "));
+            std::cout << "found  " << line << "------->>" << remove_unwanted(line, ' ') << std::endl;
         }
         else if (recongnize_chipset(line) != "no match")
         {
             std::cout << line.find(" ") << "   ";
-            line = line.substr(line.find(" "));
-            std::cout << "found" << line << "<<------->>" << remove_unwanted(line, ' ') << std::endl;
+            //line = line.substr(line.find(" "));
+            std::cout << "found  " << line << "<<------->>" << remove_unwanted(line, ' ') << std::endl;
         }
         else
             std::cout << "not found" << line << "------->>" << recongnize_chipset(line) << std::endl;
