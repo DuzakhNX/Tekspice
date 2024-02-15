@@ -1,0 +1,29 @@
+/*
+** EPITECH PROJECT, 2024
+** Epitech OOP Module
+** File description:
+** Création du composant de type clock
+*/
+
+#ifndef CLOCK_HPP_
+#define CLOCK_HPP_
+#include "../IComponent.hpp"
+
+namespace nts
+{
+    class Clock : public IComponent
+    {
+    public:
+        Clock(const std::string &);
+        ~Clock();
+        void setLink(std::size_t, IComponent &other, std::size_t) override;
+        void setValue(Tristate);
+        Tristate compute(std::size_t) override;
+
+    private:
+        std::string name;
+        Tristate value;
+        Pin set[1];
+    };
+}
+#endif /* !CLOCK_HPP_ */

@@ -1,0 +1,35 @@
+/*
+** EPITECH PROJECT, 2024
+** Epitech OOP Module
+** File description:
+** Création du composant de type input
+*/
+
+#include "Input.hpp"
+
+nts::Input::Input(const std::string &nom) : name(nom), value(Undefined)
+{
+}
+
+nts::Input::~Input()
+{
+}
+
+void nts::Input::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
+{
+    if ((pin - 1) != 0)
+        exit(84);
+    set[0].pin = std::make_pair(&other, otherPin);
+}
+
+void nts::Input::setValue(Tristate val)
+{
+    this->value = val;
+}
+
+nts::Tristate nts::Input::compute(std::size_t pin)
+{
+    if ((pin - 1) != 0)
+        exit(84);
+    return this->value;
+}
