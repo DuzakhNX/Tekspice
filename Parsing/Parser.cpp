@@ -94,7 +94,7 @@ void nts::Parser::parse(const std::string &name, Circuit &circuit)
     file = getFile(name);
     remove_unwanted(stream, str, file);
     std::getline(stream, str);
-    if (!str.find(".chipsets:"))
+    if ((strcmp(".chipsets:", str.c_str())) == 0)
         return createComponent(stream, circuit);
     else
         exit(84);
