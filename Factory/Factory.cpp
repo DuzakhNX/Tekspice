@@ -66,3 +66,26 @@ std::unique_ptr<nts::IComponent> nts::Factory::createInput(const std::string &na
     return std::unique_ptr<IComponent>(comp);
 }
 
+std::unique_ptr<nts::IComponent> nts::Factory::createTrue(const std::string &name) const
+{
+    IComponent *comp = new True(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::createFalse(const std::string &name) const
+{
+    IComponent *comp = new False(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::createOutput(const std::string &name) const
+{
+    IComponent *comp = new Output(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::createClock(const std::string &name) const
+{
+    IComponent *comp = new Clock(name);
+    return std::unique_ptr<IComponent>(comp);
+}
