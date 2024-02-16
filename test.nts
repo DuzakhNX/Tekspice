@@ -1,0 +1,14 @@
+#deux inputs, un gate or
+.chipsets:
+input     a
+input     b
+output    s
+input  ls
+
+
+
+
+
+
+.links:
+a:1       a:1

@@ -1,0 +1,35 @@
+/*
+** EPITECH PROJECT, 2024
+** Epitech OOP Module
+** File description:
+** Création du composant de type False
+*/
+
+#include "False.hpp"
+
+nts::Falsec::Falsec(const std::string &nom) : name(nom), value(nts::False)
+{
+}
+
+nts::Falsec::~Falsec()
+{
+}
+
+void nts::Falsec::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
+{
+    if ((pin - 1) != 0)
+        throw Errors("Pin pas bon du tout");
+    set[0].pin = std::make_pair(&other, otherPin);
+}
+
+void nts::Falsec::setValue(Tristate val)
+{
+    this->value = nts::False;
+}
+
+nts::Tristate nts::Falsec::compute(std::size_t pin)
+{
+    if ((pin - 1) != 0)
+        throw Errors("Pin pas bon du tout");
+    return this->value;
+}

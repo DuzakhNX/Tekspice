@@ -18,7 +18,7 @@ namespace nts
         ~Output();
         void setLink(std::size_t, IComponent &, std::size_t) override;
         Tristate compute(std::size_t) override;
-
+        void simulate(std::size_t) {};
     private:
         std::string name;
         Tristate value;

@@ -18,14 +18,14 @@ nts::Output::~Output()
 void nts::Output::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
 {
     if ((pin - 1) != 0)
-        exit(84);
+        throw Errors("Pin pas bon du tout");
     set[0].pin = std::make_pair(&other, otherPin);
 }
 
 nts::Tristate nts::Output::compute(std::size_t pin)
 {
     if ((pin - 1) != 0)
-        exit(84);
+        throw Errors("Pin pas bon du tout");
     this->value = set[0].pin.first->compute(set[0].pin.second);
     return this->value;
 }
