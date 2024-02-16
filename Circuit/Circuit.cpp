@@ -47,3 +47,8 @@ void nts::Circuit::simulate(std::size_t tick)
 {
     out->compute(1);
 }
+
+void nts::Circuit::start()
+{
+    
+}

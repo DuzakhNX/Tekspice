@@ -26,9 +26,10 @@ namespace nts
         void addComponent(const std::string &, const std::string &);
         void simulate(std::size_t) override;
         Tristate compute(std::size_t pin) {return Undefined;};
-        std::map<std::string, std::unique_ptr<IComponent>> components;
+        void start();
 
     private:
+        std::map<std::string, std::unique_ptr<IComponent>> components;
         Factory factory;
         Output *out;
     };
