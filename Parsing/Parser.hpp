@@ -7,7 +7,6 @@
 
 #ifndef PARSER_HPP_
 #define PARSER_HPP_
-#include "../IComponent.hpp"
 #include "../Circuit/Circuit.hpp"
 
 namespace nts
@@ -19,10 +18,9 @@ namespace nts
         ~Parser();
         std::ifstream getFile(const std::string &name);
         void remove_comment(std::string &str);
-        void nts::Parser::remove_unwanted(std::stringstream &stream, std::string &str, std::ifstream &file);
-        std::string recongnize_chipset(std::string chip);
-        std::string recongnize_scomp(std::string chip);
+        void remove_unwanted(std::stringstream &stream, std::string &str, std::ifstream &file);
         void createComponent(std::stringstream &filePur, Circuit &circuit);
+        void connection_separator(std::string &str, std::string &comp, std::size_t &pin);
         void setLink(std::stringstream &, Circuit &);
         void parse(const std::string &file, Circuit &circuit);
 

@@ -17,7 +17,21 @@ nts::Circuit::~Circuit()
 
 void nts::Circuit::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
 {
-    
+}
+
+void nts::Circuit::setLink(std::string &first, std::size_t firstPin, std::string &other, std::size_t otherPin)
+{
+    IComponent *firstComp;
+    IComponent *secondComp;
+
+    if (components.find(first) == components.end())
+        exit(84);
+    if (components.find(other) == components.end())
+        exit(84);
+    firstComp = components[first].get();
+    secondComp = components[other].get();
+    firstComp->setLink(firstPin, *secondComp, otherPin);
+    secondComp->setLink(otherPin, *firstComp, firstPin);
 }
 
 void nts::Circuit::addComponent(const std::string &type, const std::string &name)

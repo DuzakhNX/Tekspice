@@ -27,36 +27,36 @@ std::unique_ptr<nts::IComponent> nts::Factory::createComponent(const std::string
         return this->createTrue(name);
     if (type == "false")
         return this->createFalse(name);
-    if (type == "4001")
-        return this->create4001(name);
-    if (type == "4011")
-        return this->create4011(name);
-    if (type == "4030")
-        return this->create4030(name);
-    if (type == "4069")
-        return this->create4069(name);
-    if (type == "4071")
-        return this->create4071(name);
-    if (type == "4081")
-        return this->create4081(name);
-    if (type == "4013")
-        return this->create4013(name);
-    if (type == "4008")
-        return this->create4008(name);
-    if (type == "4017")
-        return this->create4017(name);
-    if (type == "4040")
-        return this->create4040(name);
-    if (type == "4094")
-        return this->create4094(name);
-    if (type == "4512")
-        return this->create4512(name);
-    if (type == "4514")
-        return this->create4514(name);
-    if (type == "4801")
-        return this->create4801(name);
-    if (type == "2716")
-        return this->create2716(name);
+    // if (type == "4001")
+    //     return this->create4001(name);
+    // if (type == "4011")
+    //     return this->create4011(name);
+    // if (type == "4030")
+    //     return this->create4030(name);
+    // if (type == "4069")
+    //     return this->create4069(name);
+    // if (type == "4071")
+    //     return this->create4071(name);
+    // if (type == "4081")
+    //     return this->create4081(name);
+    // if (type == "4013")
+    //     return this->create4013(name);
+    // if (type == "4008")
+    //     return this->create4008(name);
+    // if (type == "4017")
+    //     return this->create4017(name);
+    // if (type == "4040")
+    //     return this->create4040(name);
+    // if (type == "4094")
+    //     return this->create4094(name);
+    // if (type == "4512")
+    //     return this->create4512(name);
+    // if (type == "4514")
+    //     return this->create4514(name);
+    // if (type == "4801")
+    //     return this->create4801(name);
+    // if (type == "2716")
+    //     return this->create2716(name);
     exit(84);
 }
 
@@ -68,13 +68,13 @@ std::unique_ptr<nts::IComponent> nts::Factory::createInput(const std::string &na
 
 std::unique_ptr<nts::IComponent> nts::Factory::createTrue(const std::string &name) const
 {
-    IComponent *comp = new True(name);
+    IComponent *comp = new Truec(name);
     return std::unique_ptr<IComponent>(comp);
 }
 
 std::unique_ptr<nts::IComponent> nts::Factory::createFalse(const std::string &name) const
 {
-    IComponent *comp = new False(name);
+    IComponent *comp = new Falsec(name);
     return std::unique_ptr<IComponent>(comp);
 }
 

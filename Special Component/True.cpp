@@ -7,27 +7,27 @@
 
 #include "True.hpp"
 
-nts::True::True(const std::string &nom) : name(nom), value(nts::True)
+nts::Truec::Truec(const std::string &nom) : name(nom), value(nts::True)
 {
 }
 
-nts::True::~True()
+nts::Truec::~Truec()
 {
 }
 
-void nts::True::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
+void nts::Truec::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
 {
     if ((pin - 1) != 0)
         exit(84);
     set[0].pin = std::make_pair(&other, otherPin);
 }
 
-void nts::True::setValue(Tristate val)
+void nts::Truec::setValue(Tristate val)
 {
     this->value = nts::True;
 }
 
-nts::Tristate nts::True::compute(std::size_t pin)
+nts::Tristate nts::Truec::compute(std::size_t pin)
 {
     if ((pin - 1) != 0)
         exit(84);

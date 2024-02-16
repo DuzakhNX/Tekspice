@@ -5,21 +5,21 @@
 ** Composant de type true
 */
 
-#ifndef TRUE_HPP_
-#define TRUE_HPP_
+#ifndef TRUEC_HPP_
+#define TRUEC_HPP_
 #include "../IComponent.hpp"
 
 namespace nts
 {
-    class True : public IComponent
+    class Truec : public IComponent
     {
     public:
-        True(const std::string &);
-        ~True();
+        Truec(const std::string &);
+        ~Truec();
         void setLink(std::size_t, IComponent &other, std::size_t) override;
         void setValue(Tristate);
         Tristate compute(std::size_t) override;
-        virtual void simulate(std::size_t);
+        void simulate(std::size_t) {};
 
     private:
         std::string name;
@@ -28,4 +28,4 @@ namespace nts
     };
 }
 
-#endif /* !TRUE_HPP_ */
+#endif /* !TRUEC_HPP_ */
