@@ -13,7 +13,8 @@ SRC	=	Circuit/Circuit.cpp	\
 		Special\ Component/False.cpp	\
 		Special\ Component/Input.cpp	\
 		Special\ Component/Output.cpp	\
-		man.cpp	\
+		Error/Errors.cpp	\
+		Main.cpp	\
 
 NAME	=	nanotekspice
 

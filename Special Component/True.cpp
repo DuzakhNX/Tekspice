@@ -18,7 +18,7 @@ nts::Truec::~Truec()
 void nts::Truec::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
 {
     if ((pin - 1) != 0)
-        exit(84);
+        throw Errors("Pin pas bon du tout");
     set[0].pin = std::make_pair(&other, otherPin);
 }
 
@@ -30,6 +30,6 @@ void nts::Truec::setValue(Tristate val)
 nts::Tristate nts::Truec::compute(std::size_t pin)
 {
     if ((pin - 1) != 0)
-        exit(84);
+        throw Errors("Pin pas bon du tout");
     return this->value;
 }

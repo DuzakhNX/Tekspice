@@ -25,9 +25,9 @@ void nts::Circuit::setLink(std::string &first, std::size_t firstPin, std::string
     IComponent *secondComp;
 
     if (components.find(first) == components.end())
-        exit(84);
+        throw Errors("Composant " + first + " non trouvé!");
     if (components.find(other) == components.end())
-        exit(84);
+        throw Errors("Composant " + other + " non trouvé!");
     firstComp = components[first].get();
     secondComp = components[other].get();
     firstComp->setLink(firstPin, *secondComp, otherPin);
@@ -38,7 +38,7 @@ void nts::Circuit::addComponent(const std::string &type, const std::string &name
 {
     std::unique_ptr<IComponent> comp;
     if (components.find(name) != components.end())
-        exit(84);
+        throw Errors("Un composant a déjà ce nom, désolé");
     comp = factory.createComponent(type, name);
     components.emplace(name, std::move(comp));
 }

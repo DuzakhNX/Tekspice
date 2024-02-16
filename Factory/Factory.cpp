@@ -57,7 +57,7 @@ std::unique_ptr<nts::IComponent> nts::Factory::createComponent(const std::string
     //     return this->create4801(name);
     // if (type == "2716")
     //     return this->create2716(name);
-    exit(84);
+    throw Errors("Type de composant non reconnu;");
 }
 
 std::unique_ptr<nts::IComponent> nts::Factory::createInput(const std::string &name) const
