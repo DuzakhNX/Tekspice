@@ -32,15 +32,16 @@ namespace nts
         void display();
         void loop();
         void takeCareCommand(const std::string &);
+        void stopLoop(int signal);
+        int outt = 0;
+        std::size_t tick = 0;
 
     private:
+        int exit = 0;
         std::map<std::string, std::unique_ptr<IComponent>> components;
         Factory factory;
         std::map<std::string, std::unique_ptr<IComponent>> out;
         std::map<std::string, std::unique_ptr<IComponent>> inp;
-        int outt = 0;
-        std::size_t tick = 0;
-        int exit = 0;
     };
 }
 

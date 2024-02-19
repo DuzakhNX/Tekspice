@@ -7,6 +7,8 @@
 
 #include "Circuit.hpp"
 #include <regex>
+#include <csignal>
+bool stop;
 
 nts::Circuit::Circuit()
 {
@@ -47,22 +49,34 @@ void nts::Circuit::addComponent(const std::string &type, const std::string &name
         outt++;
         std::unique_ptr<IComponent> ut = factory.createComponent(type, name);
         out.emplace(name, std::move(ut));
-    } else if (type == "input" || type == "clock")
+    }
+    else if (type == "input" || type == "clock")
     {
         std::unique_ptr<IComponent> np = factory.createComponent(type, name);
         inp.emplace(name, std::move(np));
     }
 }
 
-void nts::Circuit::simulate(std::size_t tick)
+void nts::Circuit::simulate(std::size_t ticke)
 {
+    tick++;
+    ticke++;
     if (outt == 0)
         throw Errors("Aucun output n'a été ajouté au circuit");
-    // out->compute(1);
+    for (const auto &pair : components)
+    {
+        Output *output;
+        if ((output = dynamic_cast<Output *>(pair.second.get())))
+        {
+            output->compute(1);
+        }
+    }
 }
 
 void nts::Circuit::display()
 {
+    if (outt == 0)
+    
     std::cout << "tick: " << tick << std::endl;
     std::cout << "input(s):" << std::endl;
     for (const auto &pair : inp)
@@ -73,7 +87,8 @@ void nts::Circuit::display()
         {
             std::cout << "\t" << pair.first << ": ";
             input->display();
-        } else if ((clock = dynamic_cast<Clock *>(pair.second.get())))
+        }
+        else if ((clock = dynamic_cast<Clock *>(pair.second.get())))
         {
             std::cout << "\t" << pair.first << ": ";
             clock->display();
@@ -83,15 +98,28 @@ void nts::Circuit::display()
     for (const auto &pair : out)
     {
         Output *output;
-        if ((output = dynamic_cast<Output *>(pair.second.get()))) {
+        if ((output = dynamic_cast<Output *>(pair.second.get())))
+        {
             std::cout << "\t" << pair.first << ": ";
             output->display();
         }
     }
 }
 
+void stoploop(int signal)
+{
+    stop = false;
+}
+
 void nts::Circuit::loop()
 {
+    stop = true;
+    std::signal(SIGINT, stoploop);
+    while (stop)
+    {
+        simulate(1);
+        display();
+    }
 }
 
 void nts::Circuit::takeCareCommand(const std::string &command)
@@ -99,11 +127,13 @@ void nts::Circuit::takeCareCommand(const std::string &command)
     Input *input;
     Tristate val = Undefined;
     if (command == "simulate")
-        simulate(tick);
+        simulate(1);
     else if (command == "display")
         display();
-    else if (command == "loop")
+    else if (command == "loop") {
+        stop = true;
         loop();
+    }
     else if (command == "exit")
         exit = 1;
     else if (command.find('=') != std::string::npos)
@@ -132,7 +162,8 @@ void nts::Circuit::start()
     while (exit == 0)
     {
         std::cout << "> ";
-        std::getline(std::cin, command);
+        if (!(std::getline(std::cin, command)))
+            break;
         std::istringstream iss(command);
         std::ostringstream oss;
         std::string word;
