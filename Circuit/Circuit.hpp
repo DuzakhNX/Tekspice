@@ -13,6 +13,8 @@
 #include "../IComponent.hpp"
 #include "../Factory/Factory.hpp"
 #include "../Special Component/Output.hpp"
+#include "../Special Component/Input.hpp"
+#include "../Special Component/Clock.hpp"
 
 namespace nts
 {
@@ -27,11 +29,18 @@ namespace nts
         void simulate(std::size_t) override;
         Tristate compute(std::size_t pin) {return Undefined;};
         void start();
+        void display();
+        void loop();
+        void takeCareCommand(const std::string &);
 
     private:
         std::map<std::string, std::unique_ptr<IComponent>> components;
         Factory factory;
-        Output *out;
+        std::map<std::string, std::unique_ptr<IComponent>> out;
+        std::map<std::string, std::unique_ptr<IComponent>> inp;
+        int outt = 0;
+        std::size_t tick = 0;
+        int exit = 0;
     };
 }
 

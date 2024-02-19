@@ -14,10 +14,12 @@ namespace nts
     class Inverter : public IComponent
     {
     public:
-        Inverter();
+        Inverter(const std::string &);
         ~Inverter();
 
     private:
+        std::string name;
+        Pin set[3];
     };
 }
 

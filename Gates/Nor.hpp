@@ -19,6 +19,7 @@ namespace nts
 
     private:
         std::string name;
+        Pin set[3];
     };
 }
 

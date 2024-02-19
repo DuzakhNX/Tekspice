@@ -29,3 +29,13 @@ nts::Tristate nts::Output::compute(std::size_t pin)
     this->value = set[0].pin.first->compute(set[0].pin.second);
     return this->value;
 }
+
+void nts::Output::display()
+{
+    if (value == nts::Undefined)
+        std::cout << "U" << std::endl;
+    else if (value == nts::False)
+        std::cout << "0" << std::endl;
+    else if (value == nts::True)
+        std::cout << "1" << std::endl;
+}

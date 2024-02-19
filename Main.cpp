@@ -9,6 +9,7 @@ int main(int ac, char **av)
         return 84;
     try {
         parsing.parse(av[1], circuit);
+        circuit.start();
     }
     catch (const Errors &e) {
         std::cout << e.what() << std::endl;

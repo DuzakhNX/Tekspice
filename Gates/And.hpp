@@ -14,10 +14,15 @@ namespace nts
     class And : public IComponent
     {
     public:
-        And();
+        And(std::string &);
         ~And();
-
+        void setLink(std::size_t, IComponent &other, std::size_t) override;
+        void setValue(Tristate);
+        Tristate compute(std::size_t) override;
+        void simulate(std::size_t) {};
     private:
+        std::string name;
+        Pin set[3];
     };
 }
 
