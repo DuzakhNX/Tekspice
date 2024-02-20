@@ -33,3 +33,13 @@ nts::Tristate nts::Input::compute(std::size_t pin)
         throw Errors("Pin pas bon du tout");
     return this->value;
 }
+
+void nts::Input::display()
+{
+    if (value == nts::Undefined)
+        std::cout << "U" << std::endl;
+    else if (value == nts::False)
+        std::cout << "0" << std::endl;
+    else if (value == nts::True)
+        std::cout << "1" << std::endl;
+}

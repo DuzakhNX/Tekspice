@@ -3,12 +3,13 @@
 input     a
 input     b
 output    s
-input  ls
+output  ls
 
-
+               
 
 
 
 
 .links:
-a:1       a:1
+a:1       s:1
+b:1 ls:1

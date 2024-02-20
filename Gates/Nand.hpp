@@ -14,10 +14,12 @@ namespace nts
     class Nand : public IComponent
     {
     public:
-        Nand();
+        Nand(const std::string &);
         ~Nand();
 
     private:
+        std::string name;
+        Pin set[3];
     };
 }
 

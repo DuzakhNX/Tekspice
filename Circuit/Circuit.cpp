@@ -6,6 +6,9 @@
 */
 
 #include "Circuit.hpp"
+#include <regex>
+#include <csignal>
+bool stop;
 
 nts::Circuit::Circuit()
 {
@@ -41,14 +44,176 @@ void nts::Circuit::addComponent(const std::string &type, const std::string &name
         throw Errors("Un composant a déjà ce nom, désolé");
     comp = factory.createComponent(type, name);
     components.emplace(name, std::move(comp));
+    if (type == "output")
+    {
+        outt++;
+        std::unique_ptr<IComponent> ut = factory.createComponent(type, name);
+        out.emplace(name, std::move(ut));
+    }
+    else if (type == "input" || type == "clock" || type == "false" || type == "true")
+    {
+        std::unique_ptr<IComponent> np = factory.createComponent(type, name);
+        inp.emplace(name, std::move(np));
+    }
 }
 
-void nts::Circuit::simulate(std::size_t tick)
+void nts::Circuit::simulate(std::size_t ticke)
 {
-    out->compute(1);
+    tick++;
+    ticke++;
+    if (outt == 0)
+        throw Errors("Aucun output n'a été ajouté au circuit");
+    for (const auto &pair : components)
+    {
+        Output *output;
+        if ((output = dynamic_cast<Output *>(pair.second.get())))
+        {
+            output->compute(1);
+        }
+    }
+    for (const auto &pair : components)
+    {
+        Output *output;
+        Input *input;
+        Clock *clock;
+        Truec *tru;
+        Falsec *fals;
+        if ((output = dynamic_cast<Output *>(pair.second.get()))) {
+            Output *ok = dynamic_cast<Output *>(out[output->name].get());
+            ok->value = output->value;
+        }
+        if ((input = dynamic_cast<Input *>(pair.second.get()))) {
+            Input *in = dynamic_cast<Input *>(inp[input->name].get());
+            in->value = input->value;
+        }
+        if ((clock = dynamic_cast<Clock *>(pair.second.get()))) {
+            Clock *cl = dynamic_cast<Clock *>(inp[clock->name].get());
+            cl->value = clock->value;
+        }
+        if ((tru = dynamic_cast<Truec *>(pair.second.get()))) {
+            Truec *tr = dynamic_cast<Truec *>(inp[tru->name].get());
+            tr->value = tru->value;
+        }
+        if ((fals = dynamic_cast<Falsec *>(pair.second.get()))) {
+            Falsec *fa = dynamic_cast<Falsec *>(inp[fals->name].get());
+            fa->value = fals->value;
+        }
+    }
+}
+
+void nts::Circuit::display()
+{
+    std::cout << "tick: " << tick << std::endl;
+    std::cout << "input(s):" << std::endl;
+    for (const auto &pair : inp)
+    {
+        Input *input;
+        Clock *clock;
+        Truec *tru;
+        Falsec *fals;
+        if ((input = dynamic_cast<Input *>(pair.second.get())))
+        {
+            std::cout << "\t" << pair.first << ": ";
+            input->display();
+        }
+        else if ((clock = dynamic_cast<Clock *>(pair.second.get())))
+        {
+            std::cout << "\t" << pair.first << ": ";
+            clock->display();
+        }
+        else if ((tru = dynamic_cast<Truec *>(pair.second.get())))
+        {
+            std::cout << "\t" << pair.first << ": ";
+            tru->display();
+        }
+        else if ((fals = dynamic_cast<Falsec *>(pair.second.get())))
+        {
+            std::cout << "\t" << pair.first << ": ";
+            fals->display();
+        }
+    }
+    std::cout << "output(s):" << std::endl;
+    for (const auto &pair : out)
+    {
+        Output *output;
+        if ((output = dynamic_cast<Output *>(pair.second.get())))
+        {
+            std::cout << "\t" << pair.first << ": ";
+            output->display();
+        }
+    }
+}
+
+void stoploop(int signal)
+{
+    stop = false;
+}
+
+void nts::Circuit::loop()
+{
+    stop = true;
+    std::signal(SIGINT, stoploop);
+    while (stop)
+    {
+        simulate(1);
+        display();
+    }
+}
+
+void nts::Circuit::takeCareCommand(const std::string &command)
+{
+    Input *input;
+    Tristate val = Undefined;
+    if (command == "simulate")
+        simulate(1);
+    else if (command == "display")
+        display();
+    else if (command == "loop") {
+        stop = true;
+        loop();
+    }
+    else if (command == "exit")
+        exit = 1;
+    else if (command.find('=') != std::string::npos)
+    {
+        std::size_t pos = command.find('=');
+        std::string compNom = command.substr(0, pos);
+        char value = command[command.size() - 1];
+        if (value == '0')
+            val = nts::False;
+        else if (value == '1')
+            val = nts::True;
+        else
+            throw Errors("La valeur du pin d'un input doit être 0 ou 1");
+        if ((input = dynamic_cast<Input *>(components[compNom].get())))
+            input->setValue(val);
+        else
+            throw Errors("Seul la valeur d'un input peut être modifié");
+    }
+    else
+        throw Errors(command + " est une commande inconnue");
 }
 
 void nts::Circuit::start()
 {
-    
+    simulate(1);
+    std::string command;
+    while (exit == 0)
+    {
+        std::cout << "> ";
+        if (!(std::getline(std::cin, command)))
+            break;
+        std::istringstream iss(command);
+        std::ostringstream oss;
+        std::string word;
+        while (iss >> word)
+        {
+            oss << word << " ";
+        }
+        command = oss.str();
+        if (command.empty())
+            continue;
+        command.pop_back();
+        takeCareCommand(command);
+    }
 }

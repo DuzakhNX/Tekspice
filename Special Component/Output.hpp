@@ -19,9 +19,10 @@ namespace nts
         void setLink(std::size_t, IComponent &, std::size_t) override;
         Tristate compute(std::size_t) override;
         void simulate(std::size_t) {};
-    private:
+        void display();
         std::string name;
         Tristate value;
+    private:
         Pin set[1];
     };
 }
