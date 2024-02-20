@@ -14,6 +14,12 @@ SRC	=	Circuit/Circuit.cpp	\
 		Special\ Component/Input.cpp	\
 		Special\ Component/Output.cpp	\
 		Error/Errors.cpp	\
+		Gates/And.cpp	\
+		Gates/Inverter.cpp	\
+		Gates/Nand.cpp	\
+		Gates/Nor.cpp	\
+		Gates/Or.cpp	\
+		Gates/Xor.cpp	\
 		Main.cpp	\
 
 NAME	=	nanotekspice

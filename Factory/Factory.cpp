@@ -27,6 +27,14 @@ std::unique_ptr<nts::IComponent> nts::Factory::createComponent(const std::string
         return this->createTrue(name);
     if (type == "false")
         return this->createFalse(name);
+    if (type == "and")
+        return this->createAnd(name);
+    if (type == "not")
+        return this->createInverter(name);
+    if (type == "or")
+        return this->createOr(name);
+    if (type == "xor")
+        return this->createXor(name);
     // if (type == "4001")
     //     return this->create4001(name);
     // if (type == "4011")
@@ -87,5 +95,29 @@ std::unique_ptr<nts::IComponent> nts::Factory::createOutput(const std::string &n
 std::unique_ptr<nts::IComponent> nts::Factory::createClock(const std::string &name) const
 {
     IComponent *comp = new Clock(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::createAnd(const std::string &name) const
+{
+    IComponent *comp = new And(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::createInverter(const std::string &name) const
+{
+    IComponent *comp = new Inverter(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::createOr(const std::string &name) const
+{
+    IComponent *comp = new Or(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::createXor(const std::string &name) const
+{
+    IComponent *comp = new Xor(name);
     return std::unique_ptr<IComponent>(comp);
 }

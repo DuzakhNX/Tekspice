@@ -14,6 +14,10 @@
 #include "../Special Component/Clock.hpp"
 #include "../Special Component/True.hpp"
 #include "../Special Component/False.hpp"
+#include "../Gates/And.hpp"
+#include "../Gates/Inverter.hpp"
+#include "../Gates/Or.hpp"
+#include "../Gates/Xor.hpp"
 
 namespace nts
 {
@@ -30,6 +34,10 @@ namespace nts
         std::unique_ptr<nts::IComponent> createClock(const std::string &) const;
         std::unique_ptr<nts::IComponent> createTrue(const std::string &) const;
         std::unique_ptr<nts::IComponent> createFalse(const std::string &) const;
+        std::unique_ptr<nts::IComponent> createAnd(const std::string &) const;
+        std::unique_ptr<nts::IComponent> createInverter(const std::string &) const;
+        std::unique_ptr<nts::IComponent> createOr(const std::string &) const;
+        std::unique_ptr<nts::IComponent> createXor(const std::string &) const;
         std::unique_ptr<nts::IComponent> create4001(const std::string &) const;
         std::unique_ptr<nts::IComponent> create4011(const std::string &) const;
         std::unique_ptr<nts::IComponent> create4030(const std::string &) const;
