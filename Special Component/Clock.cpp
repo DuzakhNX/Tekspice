@@ -29,17 +29,38 @@ void nts::Clock::setValue(Tristate val)
 
 nts::Tristate nts::Clock::compute(std::size_t pin)
 {
+    Tristate val;
     if ((pin - 1) != 0)
         throw Errors("Pin pas bon du tout");
-    return this->value;
+    change++;
+    val = this->value;
+    if (this->value == Undefined)
+        this->value = Undefined;
+    else if (this->value == nts::False)
+        this->value = nts::True;
+    else if (this->value == nts::True)
+        this->value = nts::False;
+    return val;
 }
 
 void nts::Clock::display()
 {
-    if (value == nts::Undefined)
-        std::cout << "U" << std::endl;
-    else if (value == nts::False)
-        std::cout << "0" << std::endl;
-    else if (value == nts::True)
-        std::cout << "1" << std::endl;
+    if (change == 0)
+    {
+        if (value == nts::Undefined)
+            std::cout << "U" << std::endl;
+        else if (value == nts::False)
+            std::cout << "0" << std::endl;
+        else if (value == nts::True)
+            std::cout << "1" << std::endl;
+    }
+    else
+    {
+        if (value == nts::Undefined)
+            std::cout << "U" << std::endl;
+        else if (value == nts::False)
+            std::cout << "1" << std::endl;
+        else if (value == nts::True)
+            std::cout << "0" << std::endl;
+    }
 }
