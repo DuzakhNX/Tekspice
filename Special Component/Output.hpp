@@ -20,9 +20,9 @@ namespace nts
         Tristate compute(std::size_t) override;
         void simulate(std::size_t) {};
         void display();
-    private:
         std::string name;
         Tristate value;
+    private:
         Pin set[1];
     };
 }

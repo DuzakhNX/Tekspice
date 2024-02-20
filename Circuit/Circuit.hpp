@@ -15,7 +15,6 @@
 #include "../Special Component/Output.hpp"
 #include "../Special Component/Input.hpp"
 #include "../Special Component/Clock.hpp"
-
 namespace nts
 {
     class Circuit : public IComponent
@@ -34,7 +33,7 @@ namespace nts
         void takeCareCommand(const std::string &);
         void stopLoop(int signal);
         int outt = 0;
-        std::size_t tick = 0;
+        std::size_t tick = -1;
 
     private:
         int exit = 0;

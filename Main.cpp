@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2024
+** Epitech OOP Module
+** File description:
+** Main du programme
+*/
+
 #include "./Parsing/Parser.hpp"
 using namespace nts;
 

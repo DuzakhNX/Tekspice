@@ -22,9 +22,8 @@ namespace nts
         void simulate(std::size_t) {};
         void display();
         Tristate value;
-
-    private:
         std::string name;
+    private:
         Pin set[1];
     };
 }
