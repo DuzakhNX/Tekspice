@@ -23,6 +23,7 @@ namespace nts
         void display();
         std::string name;
         Tristate value;
+        int change = 0;
     private:
         Pin set[1];
     };

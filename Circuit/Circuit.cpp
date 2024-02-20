@@ -78,23 +78,29 @@ void nts::Circuit::simulate(std::size_t ticke)
         Clock *clock;
         Truec *tru;
         Falsec *fals;
-        if ((output = dynamic_cast<Output *>(pair.second.get()))) {
+        if ((output = dynamic_cast<Output *>(pair.second.get())))
+        {
             Output *ok = dynamic_cast<Output *>(out[output->name].get());
             ok->value = output->value;
         }
-        if ((input = dynamic_cast<Input *>(pair.second.get()))) {
+        if ((input = dynamic_cast<Input *>(pair.second.get())))
+        {
             Input *in = dynamic_cast<Input *>(inp[input->name].get());
             in->value = input->value;
         }
-        if ((clock = dynamic_cast<Clock *>(pair.second.get()))) {
+        if ((clock = dynamic_cast<Clock *>(pair.second.get())))
+        {
             Clock *cl = dynamic_cast<Clock *>(inp[clock->name].get());
             cl->value = clock->value;
+            cl->change = clock->change;
         }
-        if ((tru = dynamic_cast<Truec *>(pair.second.get()))) {
+        if ((tru = dynamic_cast<Truec *>(pair.second.get())))
+        {
             Truec *tr = dynamic_cast<Truec *>(inp[tru->name].get());
             tr->value = tru->value;
         }
-        if ((fals = dynamic_cast<Falsec *>(pair.second.get()))) {
+        if ((fals = dynamic_cast<Falsec *>(pair.second.get())))
+        {
             Falsec *fa = dynamic_cast<Falsec *>(inp[fals->name].get());
             fa->value = fals->value;
         }
@@ -163,12 +169,16 @@ void nts::Circuit::loop()
 void nts::Circuit::takeCareCommand(const std::string &command)
 {
     Input *input;
+    Truec *tru;
+    Falsec *fals;
+    Clock *clock;
     Tristate val = Undefined;
     if (command == "simulate")
         simulate(1);
     else if (command == "display")
         display();
-    else if (command == "loop") {
+    else if (command == "loop")
+    {
         stop = true;
         loop();
     }
@@ -187,6 +197,12 @@ void nts::Circuit::takeCareCommand(const std::string &command)
             throw Errors("La valeur du pin d'un input doit être 0 ou 1");
         if ((input = dynamic_cast<Input *>(components[compNom].get())))
             input->setValue(val);
+        else if ((tru = dynamic_cast<Truec *>(components[compNom].get())))
+            tru->setValue(val);
+        else if ((fals = dynamic_cast<Falsec *>(components[compNom].get())))
+            fals->setValue(val);
+        else if ((clock = dynamic_cast<Clock *>(components[compNom].get())))
+            clock->setValue(val);
         else
             throw Errors("Seul la valeur d'un input peut être modifié");
     }
