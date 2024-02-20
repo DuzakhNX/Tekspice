@@ -7,7 +7,7 @@
 
 #ifndef C4081_HPP_
 #define C4081_HPP_
-#include "../../IComponent.hpp"
+#include "../IComponent.hpp"
 
 namespace nts
 {
