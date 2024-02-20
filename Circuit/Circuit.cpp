@@ -119,22 +119,22 @@ void nts::Circuit::display()
         Falsec *fals;
         if ((input = dynamic_cast<Input *>(pair.second.get())))
         {
-            std::cout << "\t" << pair.first << ": ";
+            std::cout << "  " << pair.first << ": ";
             input->display();
         }
         else if ((clock = dynamic_cast<Clock *>(pair.second.get())))
         {
-            std::cout << "\t" << pair.first << ": ";
+            std::cout << "  " << pair.first << ": ";
             clock->display();
         }
         else if ((tru = dynamic_cast<Truec *>(pair.second.get())))
         {
-            std::cout << "\t" << pair.first << ": ";
+            std::cout << "  " << pair.first << ": ";
             tru->display();
         }
         else if ((fals = dynamic_cast<Falsec *>(pair.second.get())))
         {
-            std::cout << "\t" << pair.first << ": ";
+            std::cout << "  " << pair.first << ": ";
             fals->display();
         }
     }
@@ -144,7 +144,7 @@ void nts::Circuit::display()
         Output *output;
         if ((output = dynamic_cast<Output *>(pair.second.get())))
         {
-            std::cout << "\t" << pair.first << ": ";
+            std::cout << "  " << pair.first << ": ";
             output->display();
         }
     }
