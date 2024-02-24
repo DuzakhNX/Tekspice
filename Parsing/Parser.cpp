@@ -117,12 +117,16 @@ void nts::Parser::createComponent(std::stringstream &filePur, Circuit &circuit)
         std::istringstream iss(line);
         iss >> type;
         iss >> name;
-        if (type.empty() || name.empty())
+        if (type.empty() || name.empty()) {
+            ret = 84;
             throw Errors("Veuillez nommer le composant " + type);
+        }
         circuit.addComponent(type, name);
     }
-    if ((comp.compare(line.c_str(), ".links:")) != 0)
+    if ((comp.compare(line.c_str(), ".links:")) != 0) {
+        ret = 84;
         throw Errors("\".links:\" introuvable dans le fichier nts");
+    }
     setLink(filePur, circuit);
     return;
 }
@@ -138,6 +142,8 @@ void nts::Parser::parse(const std::string &name, Circuit &circuit)
     std::getline(stream, str);
     if ((comp.compare(".chipsets:", str.c_str())) == 0)
         return createComponent(stream, circuit);
-    else
+    else {
+        ret = 84;
         throw Errors("\".chipset:\" introuvable dans le fichier nts");
+    }
 }
