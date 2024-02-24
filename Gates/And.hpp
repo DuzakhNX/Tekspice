@@ -14,7 +14,7 @@ namespace nts
     class And : public IComponent
     {
     public:
-        And(const std::string &);
+        And(const std::string & = "");
         ~And();
         void setLink(std::size_t, IComponent &other, std::size_t) override;
         Tristate compute(std::size_t) override;

@@ -14,7 +14,7 @@ namespace nts
     class Xor : public IComponent
     {
     public:
-        Xor(const std::string &);
+        Xor(const std::string & = "");
         ~Xor();
         void setLink(std::size_t, IComponent &other, std::size_t) override;
         Tristate compute(std::size_t) override;

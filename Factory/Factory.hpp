@@ -18,6 +18,9 @@
 #include "../Gates/Inverter.hpp"
 #include "../Gates/Or.hpp"
 #include "../Gates/Xor.hpp"
+#include "../Gates/Nor.hpp"
+#include "../Gates/Nand.hpp"
+#include "../Chipset/GateComponent.hpp"
 
 namespace nts
 {

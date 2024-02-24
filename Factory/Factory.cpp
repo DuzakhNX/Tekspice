@@ -35,18 +35,18 @@ std::unique_ptr<nts::IComponent> nts::Factory::createComponent(const std::string
         return this->createOr(name);
     if (type == "xor")
         return this->createXor(name);
-    // if (type == "4001")
-    //     return this->create4001(name);
-    // if (type == "4011")
-    //     return this->create4011(name);
-    // if (type == "4030")
-    //     return this->create4030(name);
-    // if (type == "4069")
-    //     return this->create4069(name);
-    // if (type == "4071")
-    //     return this->create4071(name);
-    // if (type == "4081")
-    //     return this->create4081(name);
+    if (type == "4001")
+        return this->create4001(name);
+    if (type == "4011")
+        return this->create4011(name);
+    if (type == "4030")
+        return this->create4030(name);
+    if (type == "4069")
+        return this->create4069(name);
+    if (type == "4071")
+        return this->create4071(name);
+    if (type == "4081")
+        return this->create4081(name);
     // if (type == "4013")
     //     return this->create4013(name);
     // if (type == "4008")
@@ -119,5 +119,41 @@ std::unique_ptr<nts::IComponent> nts::Factory::createOr(const std::string &name)
 std::unique_ptr<nts::IComponent> nts::Factory::createXor(const std::string &name) const
 {
     IComponent *comp = new Xor(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::create4001(const std::string &name) const
+{
+    IComponent *comp = new GateComponent<Nor, 0>(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::create4011(const std::string &name) const
+{
+    IComponent *comp = new GateComponent<Nand, 0>(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::create4030(const std::string &name) const
+{
+    IComponent *comp = new GateComponent<Xor, 0>(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::create4069(const std::string &name) const
+{
+    IComponent *comp = new GateComponent<Inverter, 1>(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::create4071(const std::string &name) const
+{
+    IComponent *comp = new GateComponent<Or, 0>(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::create4081(const std::string &name) const
+{
+    IComponent *comp = new GateComponent<And, 0>(name);
     return std::unique_ptr<IComponent>(comp);
 }

@@ -14,7 +14,7 @@ namespace nts
     class Nand : public IComponent
     {
     public:
-        Nand(const std::string &);
+        Nand(const std::string & = "");
         ~Nand();
         void setLink(std::size_t, IComponent &other, std::size_t) override;
         Tristate compute(std::size_t) override;
