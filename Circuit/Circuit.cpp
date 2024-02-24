@@ -67,6 +67,7 @@ void nts::Circuit::simulate(std::size_t ticke)
         if ((output = dynamic_cast<Output *>(pair.second.get())))
         {
             output->compute(1);
+            ret = 0;
         }
     }
     for (const auto &pair : components)
@@ -119,21 +120,25 @@ void nts::Circuit::display()
         {
             std::cout << "  " << pair.first << ": ";
             input->display();
+            ret = 0;
         }
         else if ((clock = dynamic_cast<Clock *>(pair.second.get())))
         {
             std::cout << "  " << pair.first << ": ";
             clock->display();
+            ret = 0;
         }
         else if ((tru = dynamic_cast<Truec *>(pair.second.get())))
         {
             std::cout << "  " << pair.first << ": ";
             tru->display();
+            ret = 0;
         }
         else if ((fals = dynamic_cast<Falsec *>(pair.second.get())))
         {
             std::cout << "  " << pair.first << ": ";
             fals->display();
+            ret = 0;
         }
     }
     std::cout << "output(s):" << std::endl;
@@ -144,6 +149,7 @@ void nts::Circuit::display()
         {
             std::cout << "  " << pair.first << ": ";
             output->display();
+            ret = 0;
         }
     }
 }
@@ -204,8 +210,10 @@ void nts::Circuit::takeCareCommand(const std::string &command)
         else
             throw Errors("Seul la valeur d'un input peut être modifié");
     }
-    else
-        throw Errors(command + " est une commande inconnue");
+    else {
+        std::cout << command + " est une commande inconnue" << std::endl;
+        ret = 84;
+    }
 }
 
 void nts::Circuit::start()

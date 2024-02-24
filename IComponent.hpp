@@ -14,6 +14,7 @@
 #include <map>
 #include <cstring>
 #include "./Error/Errors.hpp"
+extern int ret;
 
 namespace nts
 {

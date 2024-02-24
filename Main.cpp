@@ -7,9 +7,11 @@
 
 #include "./Parsing/Parser.hpp"
 using namespace nts;
+int ret;
 
 int main(int ac, char **av)
 {
+    ret = 0;
     Parser parsing;
     Circuit circuit;
     if (ac < 2)
@@ -22,5 +24,5 @@ int main(int ac, char **av)
         std::cout << e.what() << std::endl;
         return 84;
     }
-    return 0;
+    return ret;
 }
