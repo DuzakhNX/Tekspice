@@ -21,12 +21,14 @@ std::ifstream nts::Parser::getFile(const std::string &name)
 {
     const char *ext;
     const char *fileName = name.c_str();
+    Comparer comp;
+    Searcher sea;
     std::ifstream file(fileName);
     if (!(file.is_open()))
         throw Errors("Le fichier est introuvable, choisiez un autre fichier");
-    ext = strrchr(fileName, '.');
+    ext = sea.findLast(fileName, '.');
     ext++;
-    if ((strcmp(ext, "nts")) != 0)
+    if ((comp.compare(ext, "nts")) != 0)
         throw Errors("Le fichier n'a pas une bonne extension, choisiez un autre fichier");
     return file;
 }
@@ -109,7 +111,8 @@ void nts::Parser::createComponent(std::stringstream &filePur, Circuit &circuit)
     std::string line;
     std::string type;
     std::string name;
-    while (std::getline(filePur, line) && (strcmp(".links:", line.c_str())) != 0)
+    Comparer comp;
+    while (std::getline(filePur, line) && (comp.compare(".links:", line.c_str())) != 0)
     {
         std::istringstream iss(line);
         iss >> type;
@@ -118,7 +121,7 @@ void nts::Parser::createComponent(std::stringstream &filePur, Circuit &circuit)
             throw Errors("Veuillez nommer le composant " + type);
         circuit.addComponent(type, name);
     }
-    if ((strcmp(line.c_str(), ".links:")) != 0)
+    if ((comp.compare(line.c_str(), ".links:")) != 0)
         throw Errors("\".links:\" introuvable dans le fichier nts");
     setLink(filePur, circuit);
     return;
@@ -129,10 +132,11 @@ void nts::Parser::parse(const std::string &name, Circuit &circuit)
     std::ifstream file;
     std::string str;
     std::stringstream stream;
+    Comparer comp;
     file = getFile(name);
     remove_unwanted(stream, str, file);
     std::getline(stream, str);
-    if ((strcmp(".chipsets:", str.c_str())) == 0)
+    if ((comp.compare(".chipsets:", str.c_str())) == 0)
         return createComponent(stream, circuit);
     else
         throw Errors("\".chipset:\" introuvable dans le fichier nts");

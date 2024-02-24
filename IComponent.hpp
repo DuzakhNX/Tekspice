@@ -12,6 +12,7 @@
 #include <fstream>
 #include <string>
 #include <map>
+#include <cstring>
 #include "./Error/Errors.hpp"
 
 namespace nts
@@ -31,9 +32,28 @@ namespace nts
         virtual void setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin) = 0;
     };
 
-    struct Pin {
-        Pin() {};
+    struct Pin
+    {
+        Pin(){};
         std::pair<IComponent *, std::size_t> pin;
+    };
+
+    class Searcher
+    {
+    public:
+        const char *findLast(const char *str, char target)
+        {
+            return std::strrchr(str, target);
+        }
+    };
+
+    class Comparer
+    {
+    public:
+        int compare(const char *str1, const char *str2)
+        {
+            return std::strcmp(str1, str2);
+        }
     };
 }
 
