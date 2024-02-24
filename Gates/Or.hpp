@@ -14,7 +14,7 @@ namespace nts
     class Or : public IComponent
     {
     public:
-        Or(const std::string &);
+        Or(const std::string & = "");
         ~Or();
         void setLink(std::size_t, IComponent &other, std::size_t) override;
         Tristate compute(std::size_t) override;

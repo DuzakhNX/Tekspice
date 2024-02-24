@@ -14,7 +14,7 @@ namespace nts
     class Nor : public IComponent
     {
     public:
-        Nor(const std::string &);
+        Nor(const std::string & = "");
         ~Nor();
         void setLink(std::size_t, IComponent &other, std::size_t) override;
         Tristate compute(std::size_t) override;
