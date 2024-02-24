@@ -16,8 +16,6 @@ int main(int ac, char **av)
         return 84;
     try {
         parsing.parse(av[1], circuit);
-        if (circuit.outt == 0)
-            throw Errors("Aucun output n'a été ajouté au circuit");
         circuit.start();
     }
     catch (const Errors &e) {
