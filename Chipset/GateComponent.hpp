@@ -29,7 +29,7 @@ namespace nts
             set[pin - 1].pin.first = &other;
             set[pin - 1].pin.second = otherPin;
             if (N == 0) {
-                if ((pin - 1) >= 0 && (pin - 1) <= 3) {
+                if ((pin - 1) >= 0 && (pin - 1) <= 2) {
                     gate[0].setLink(pin, other, otherPin);
                 } else if ((pin - 1) >= 3 && (pin - 1) <= 5) {
                     gate[1].setLink(((pin == 4) ? 3 : (pin == 5) ? 2 : 1), other, otherPin);
@@ -59,7 +59,7 @@ namespace nts
             if ((pin - 1) < 0 || (pin - 1) > 14)
                 throw Errors("Pin pas bon du tout!");
             if (N == 0) {
-                if ((pin - 1) >= 0 && (pin - 1) <= 3) {
+                if ((pin - 1) >= 0 && (pin - 1) <= 2) {
                     return gate[0].compute(pin);
                 } else if ((pin - 1) >= 3 && (pin - 1) <= 5) {
                     return gate[1].compute(((pin == 4) ? 3 : (pin == 5) ? 2 : 1));
@@ -83,6 +83,7 @@ namespace nts
                     return gate[5].compute(((pin == 12) ? 2 : 1));
                 }
             }
+            return Undefined;
         }
 
         void simulate(std::size_t) {}
