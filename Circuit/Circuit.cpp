@@ -61,8 +61,6 @@ void nts::Circuit::simulate(std::size_t ticke)
 {
     tick++;
     ticke++;
-    if (outt == 0)
-        throw Errors("Aucun output n'a été ajouté au circuit");
     for (const auto &pair : components)
     {
         Output *output;
