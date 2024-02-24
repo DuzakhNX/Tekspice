@@ -12,6 +12,8 @@ int main(int ac, char **av)
 {
     Parser parsing;
     Circuit circuit;
+    if (ac < 2)
+        return 84;
     try {
         parsing.parse(av[1], circuit);
         circuit.start();
