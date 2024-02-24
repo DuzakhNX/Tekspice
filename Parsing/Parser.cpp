@@ -84,9 +84,13 @@ void nts::Parser::setLink(std::stringstream &file, Circuit &circuit)
     std::string first;
     std::string second;
     std::string string1, string2;
+    std::regex regExp("^(\\S+):(\\d+)\\s+(\\S+):(\\d+)");
+    std::smatch found;
     size_t size_t1, size_t2;
     while (std::getline(file, line))
     {
+        if (!(std::regex_search(line, found, regExp)))
+            throw Errors("Mauvais format du fichier dans la partie .links");
         std::istringstream iss(line);
         iss >> first;
         iss >> second;
