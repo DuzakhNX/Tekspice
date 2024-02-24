@@ -188,7 +188,7 @@ void nts::Circuit::takeCareCommand(const std::string &command)
     }
     else if (command == "exit")
         exit = 1;
-    else if (command.find('=') != std::string::npos)
+    else if (command.find('=') != std::string::npos && command.find('=') != 0)
     {
         std::size_t pos = command.find('=');
         std::string compNom = command.substr(0, pos);
@@ -197,6 +197,8 @@ void nts::Circuit::takeCareCommand(const std::string &command)
             val = nts::False;
         else if (value == '1')
             val = nts::True;
+        else if (value == 'U')
+            val = nts::Undefined;
         else
             throw Errors("La valeur du pin d'un input doit être 0 ou 1");
         if ((input = dynamic_cast<Input *>(components[compNom].get())))
@@ -220,11 +222,13 @@ void nts::Circuit::start()
 {
     simulate(1);
     std::string command;
-    while (exit == 0)
+    while (exit == 0 && !(std::cin.eof()))
     {
         std::cout << "> ";
         if (!(std::getline(std::cin, command)))
             break;
+        if (std::cin.eof())
+            throw Errors("EOF");
         std::istringstream iss(command);
         std::ostringstream oss;
         std::string word;
