@@ -41,7 +41,7 @@ nts::Tristate nts::Nand::compute(std::size_t pin)
             set[1].pin.first->compute(set[0].pin.second) == nts::Undefined)
             value = nts::Undefined;
         else
-            value = nts::True;
+            value = nts::False;
     }
     return value;
 }

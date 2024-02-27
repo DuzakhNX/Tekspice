@@ -24,7 +24,7 @@ void nts::Falsec::setLink(std::size_t pin, IComponent &other, std::size_t otherP
 
 void nts::Falsec::setValue(Tristate val)
 {
-    this->value = nts::False;
+    this->value = val;
 }
 
 nts::Tristate nts::Falsec::compute(std::size_t pin)

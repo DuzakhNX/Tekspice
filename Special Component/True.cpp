@@ -24,7 +24,7 @@ void nts::Truec::setLink(std::size_t pin, IComponent &other, std::size_t otherPi
 
 void nts::Truec::setValue(Tristate val)
 {
-    this->value = nts::True;
+    this->value = val;
 }
 
 nts::Tristate nts::Truec::compute(std::size_t pin)
