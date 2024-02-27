@@ -35,10 +35,10 @@ nts::Tristate nts::Xor::compute(std::size_t pin)
         if (set[0].pin.first == nullptr || set[1].pin.first == nullptr)
             throw Errors("Une des pin input de la gate n'est pas reliée à un composant");
         if (set[0].pin.first->compute(set[0].pin.second) == nts::Undefined ||
-            set[1].pin.first->compute(set[0].pin.second) == nts::Undefined)
+            set[1].pin.first->compute(set[1].pin.second) == nts::Undefined)
             value = nts::Undefined;
         else if (set[0].pin.first->compute(set[0].pin.second) ==
-            set[1].pin.first->compute(set[0].pin.second))
+            set[1].pin.first->compute(set[1].pin.second))
             value = nts::False;
         else
             value = nts::True;
