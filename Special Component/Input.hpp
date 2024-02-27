@@ -14,7 +14,7 @@ namespace nts
     class Input : public IComponent
     {
     public:
-        Input(const std::string &);
+        Input(const std::string & = "");
         ~Input();
         void setLink(std::size_t, IComponent &other, std::size_t) override;
         void setValue(Tristate);

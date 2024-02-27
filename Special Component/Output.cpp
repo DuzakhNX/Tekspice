@@ -30,6 +30,11 @@ nts::Tristate nts::Output::compute(std::size_t pin)
     return this->value;
 }
 
+void nts::Output::setValue(Tristate val)
+{
+    this->value = val;
+}
+
 void nts::Output::display()
 {
     if (value == nts::Undefined)
