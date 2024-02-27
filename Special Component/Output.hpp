@@ -14,11 +14,12 @@ namespace nts
     class Output : public IComponent
     {
     public:
-        Output(const std::string &);
+        Output(const std::string & = "");
         ~Output();
         void setLink(std::size_t, IComponent &, std::size_t) override;
         Tristate compute(std::size_t) override;
         void simulate(std::size_t) {};
+        void setValue(Tristate);
         void display();
         std::string name;
         Tristate value;

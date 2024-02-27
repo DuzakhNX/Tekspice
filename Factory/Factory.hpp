@@ -21,6 +21,7 @@
 #include "../Gates/Nor.hpp"
 #include "../Gates/Nand.hpp"
 #include "../Chipset/GateComponent.hpp"
+#include "../Chipset/Decoder4514.hpp"
 
 namespace nts
 {

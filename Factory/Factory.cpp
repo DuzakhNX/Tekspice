@@ -59,8 +59,8 @@ std::unique_ptr<nts::IComponent> nts::Factory::createComponent(const std::string
     //     return this->create4094(name);
     // if (type == "4512")
     //     return this->create4512(name);
-    // if (type == "4514")
-    //     return this->create4514(name);
+    if (type == "4514")
+        return this->create4514(name);
     // if (type == "4801")
     //     return this->create4801(name);
     // if (type == "2716")
@@ -155,5 +155,11 @@ std::unique_ptr<nts::IComponent> nts::Factory::create4071(const std::string &nam
 std::unique_ptr<nts::IComponent> nts::Factory::create4081(const std::string &name) const
 {
     IComponent *comp = new GateComponent<And, 0>(name);
+    return std::unique_ptr<IComponent>(comp);
+}
+
+std::unique_ptr<nts::IComponent> nts::Factory::create4514(const std::string &name) const
+{
+    IComponent *comp = new Decoder4514(name);
     return std::unique_ptr<IComponent>(comp);
 }

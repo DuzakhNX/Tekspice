@@ -20,6 +20,7 @@ SRC	=	Circuit/Circuit.cpp	\
 		Gates/Nor.cpp	\
 		Gates/Or.cpp	\
 		Gates/Xor.cpp	\
+		Chipset/Decoder4514.cpp	\
 		Main.cpp	\
 
 NAME	=	nanotekspice
