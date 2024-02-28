@@ -56,7 +56,7 @@ namespace nts
         }
 
         Tristate compute(std::size_t pin) override {
-            if ((pin - 1) < 0 || (pin - 1) > 14)
+            if ((pin - 1) < 0 || (pin - 1) > 13)
                 throw Errors("Pin pas bon du tout!");
             if (N == 0) {
                 if ((pin - 1) >= 0 && (pin - 1) <= 2) {

@@ -20,7 +20,7 @@ nts::Nand::~Nand()
 
 void nts::Nand::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
 {
-    if ((pin - 1) < 0 || (pin - 1) >= 3)
+    if ((pin - 1) < 0 || (pin - 1) > 2)
         throw Errors("Pin pas bon du tout");
     set[pin - 1].pin.first = &other;
     set[pin - 1].pin.second = otherPin;
@@ -29,7 +29,7 @@ void nts::Nand::setLink(std::size_t pin, IComponent &other, std::size_t otherPin
 nts::Tristate nts::Nand::compute(std::size_t pin)
 {
     Tristate value = Undefined;
-    if ((pin - 1) < 0 || (pin - 1) >= 3)
+    if ((pin - 1) < 0 || (pin - 1) > 2)
         throw Errors("Pin pas bon du tout");
     if ((pin - 1) == 2) {
         if (set[0].pin.first == nullptr || set[1].pin.first == nullptr)
