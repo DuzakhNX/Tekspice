@@ -50,7 +50,7 @@ void nts::Circuit::addComponent(const std::string &type, const std::string &name
         std::unique_ptr<IComponent> ut = factory.createComponent(type, name);
         out.emplace(name, std::move(ut));
     }
-    else if (type == "input" || type == "clock" || type == "false" || type == "true")
+    else if (type == "input" || type == "clock")
     {
         std::unique_ptr<IComponent> np = factory.createComponent(type, name);
         inp.emplace(name, std::move(np));
@@ -75,8 +75,6 @@ void nts::Circuit::simulate(std::size_t ticke)
         Output *output;
         Input *input;
         Clock *clock;
-        Truec *tru;
-        Falsec *fals;
         if ((output = dynamic_cast<Output *>(pair.second.get())))
         {
             Output *ok = dynamic_cast<Output *>(out[output->name].get());
@@ -93,16 +91,6 @@ void nts::Circuit::simulate(std::size_t ticke)
             cl->value = clock->value;
             cl->change = clock->change;
         }
-        if ((tru = dynamic_cast<Truec *>(pair.second.get())))
-        {
-            Truec *tr = dynamic_cast<Truec *>(inp[tru->name].get());
-            tr->value = tru->value;
-        }
-        if ((fals = dynamic_cast<Falsec *>(pair.second.get())))
-        {
-            Falsec *fa = dynamic_cast<Falsec *>(inp[fals->name].get());
-            fa->value = fals->value;
-        }
     }
 }
 
@@ -114,8 +102,6 @@ void nts::Circuit::display()
     {
         Input *input;
         Clock *clock;
-        Truec *tru;
-        Falsec *fals;
         if ((input = dynamic_cast<Input *>(pair.second.get())))
         {
             std::cout << "  " << pair.first << ": ";
@@ -126,18 +112,6 @@ void nts::Circuit::display()
         {
             std::cout << "  " << pair.first << ": ";
             clock->display();
-            ret = 0;
-        }
-        else if ((tru = dynamic_cast<Truec *>(pair.second.get())))
-        {
-            std::cout << "  " << pair.first << ": ";
-            tru->display();
-            ret = 0;
-        }
-        else if ((fals = dynamic_cast<Falsec *>(pair.second.get())))
-        {
-            std::cout << "  " << pair.first << ": ";
-            fals->display();
             ret = 0;
         }
     }
@@ -173,8 +147,6 @@ void nts::Circuit::loop()
 void nts::Circuit::takeCareCommand(const std::string &command)
 {
     Input *input;
-    Truec *tru;
-    Falsec *fals;
     Clock *clock;
     Tristate val = Undefined;
     if (command == "simulate")
@@ -203,10 +175,6 @@ void nts::Circuit::takeCareCommand(const std::string &command)
             throw Errors("La valeur du pin d'un input doit être 0 ou 1");
         if ((input = dynamic_cast<Input *>(components[compNom].get())))
             input->setValue(val);
-        else if ((tru = dynamic_cast<Truec *>(components[compNom].get())))
-            tru->setValue(val);
-        else if ((fals = dynamic_cast<Falsec *>(components[compNom].get())))
-            fals->setValue(val);
         else if ((clock = dynamic_cast<Clock *>(components[compNom].get())))
             clock->setValue(val);
         else
