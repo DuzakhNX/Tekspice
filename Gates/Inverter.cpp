@@ -19,7 +19,7 @@ nts::Inverter::~Inverter()
 
 void nts::Inverter::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
 {
-    if ((pin - 1) < 0 || (pin - 1) >= 2)
+    if ((pin - 1) < 0 || (pin - 1) > 1)
         throw Errors("Pin pas bon du tout");
     set[pin - 1].pin.first = &other;
     set[pin - 1].pin.second = otherPin;
@@ -28,7 +28,7 @@ void nts::Inverter::setLink(std::size_t pin, IComponent &other, std::size_t othe
 nts::Tristate nts::Inverter::compute(std::size_t pin)
 {
     Tristate value = Undefined;
-    if ((pin - 1) < 0 || (pin - 1) >= 2)
+    if ((pin - 1) < 0 || (pin - 1) > 1)
         throw Errors("Pin pas bon du tout");
     if ((pin - 1) == 1) {
         if (set[0].pin.first == nullptr) {
