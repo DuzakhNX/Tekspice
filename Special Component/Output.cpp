@@ -18,7 +18,7 @@ nts::Output::~Output()
 void nts::Output::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
 {
     if ((pin - 1) != 0)
-        throw Errors("Pin pas bon du tout");
+        throw Errors("Pin pas bon du tout!");
     if (set[pin - 1].pin.first != nullptr)
         return;
     set[0].pin = std::make_pair(&other, otherPin);
@@ -27,7 +27,7 @@ void nts::Output::setLink(std::size_t pin, IComponent &other, std::size_t otherP
 nts::Tristate nts::Output::compute(std::size_t pin)
 {
     if ((pin - 1) != 0)
-        throw Errors("Pin pas bon du tout");
+        throw Errors("Pin pas bon du tout!");
     this->value = set[0].pin.first->compute(set[0].pin.second);
     return this->value;
 }
