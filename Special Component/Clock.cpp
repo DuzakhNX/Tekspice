@@ -18,7 +18,7 @@ nts::Clock::~Clock()
 void nts::Clock::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
 {
     if ((pin - 1) != 0)
-        throw Errors("Pin pas bon du tout");
+        throw Errors("Pin pas bon du tout!");
     if (set[pin - 1].pin.first != nullptr)
         return;
     set[0].pin = std::make_pair(&other, otherPin);
@@ -33,7 +33,7 @@ nts::Tristate nts::Clock::compute(std::size_t pin)
 {
     Tristate val;
     if ((pin - 1) != 0)
-        throw Errors("Pin pas bon du tout");
+        throw Errors("Pin pas bon du tout!");
     change++;
     val = this->value;
     if (this->value == Undefined)
