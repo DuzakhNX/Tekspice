@@ -26,11 +26,11 @@ std::ifstream nts::Parser::getFile(const std::string &name)
     Searcher sea;
     std::ifstream file(fileName);
     if (!(file.is_open()))
-        throw Errors("Le fichier est introuvable, choisiez un autre fichier");
+        throw Errors("Le fichier est introuvable, choisiez un autre fichier.");
     if (name.find(".nts") == std::string::npos || name.find(".nts") != name.length() - 4)
-        throw Errors("Le fichier n'a pas une bonne extension, choisiez un autre fichier");
+        throw Errors("Le fichier n'a pas une bonne extension, choisiez un autre fichier.");
     if (file.eof())
-        throw Errors("Fichier vide");
+        throw Errors("Fichier vide.");
     return file;
 }
 
@@ -79,7 +79,7 @@ void nts::Parser::connection_separator(std::string &str, std::string &comp, std:
             pin = val;
         }
         else
-            throw Errors("Veuillez revérifiez la partie .links");
+            throw Errors("Veuillez revérifiez la partie .links.");
     }
 }
 
@@ -95,12 +95,12 @@ void nts::Parser::setLink(std::stringstream &file, Circuit &circuit)
     while (std::getline(file, line))
     {
         if (!(std::regex_search(line, found, regExp)))
-            throw Errors("Mauvais format du fichier dans la partie .links");
+            throw Errors("Mauvais format du fichier dans la partie .links.");
         std::istringstream iss(line);
         iss >> first;
         iss >> second;
         if (first.empty() || second.empty())
-            throw Errors("Veuillez donner un composant avec lequel faire la liaison ");
+            throw Errors("Veuillez donner un composant avec lequel faire la liaison.");
         connection_separator(first, string1, size_t1);
         connection_separator(second, string2, size_t2);
         circuit.setLink(string1, size_t1, string2, size_t2);
@@ -128,10 +128,10 @@ void nts::Parser::createComponent(std::stringstream &filePur, Circuit &circuit)
     if ((comp.compare(".chipsets:", line.c_str())) == 0)
         throw Errors("Plusieurs définition de chipsets.");
     if (value != true)
-        throw Errors("Pas de composants dans le circuit");
+        throw Errors("Pas de composants dans le circuit.");
     if ((comp.compare(line.c_str(), ".links:")) != 0) {
         ret = 84;
-        throw Errors("\".links:\" introuvable dans le fichier nts");
+        throw Errors("\".links:\" introuvable dans le fichier nts.");
     }
     setLink(filePur, circuit);
     return;
@@ -151,6 +151,6 @@ void nts::Parser::parse(const std::string &name, Circuit &circuit)
         return createComponent(stream, circuit);
     else {
         ret = 84;
-        throw Errors("\".chipset:\" introuvable dans le fichier nts");
+        throw Errors("\".chipset:\" introuvable dans le fichier nts.");
     }
 }
