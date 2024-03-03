@@ -31,6 +31,7 @@ namespace nts
         void display();
         void loop();
         void takeCareCommand(const std::string &);
+        std::string getName() {return "";};
         void stopLoop(int signal);
         int outt = 0;
         std::size_t tick = -1;

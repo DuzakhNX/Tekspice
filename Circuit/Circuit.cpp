@@ -66,6 +66,8 @@ void nts::Circuit::simulate(std::size_t ticke)
         Output *output;
         if ((output = dynamic_cast<Output *>(pair.second.get())))
         {
+            verif = std::make_pair(output->set[0].pin.first->getName(), output->set[0].pin.second);
+            otherVerif = 0;
             output->compute(1);
             ret = 0;
         }

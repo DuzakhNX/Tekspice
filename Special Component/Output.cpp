@@ -19,6 +19,8 @@ void nts::Output::setLink(std::size_t pin, IComponent &other, std::size_t otherP
 {
     if ((pin - 1) != 0)
         throw Errors("Pin pas bon du tout");
+    if (set[pin - 1].pin.first != nullptr)
+        return;
     set[0].pin = std::make_pair(&other, otherPin);
 }
 
@@ -43,4 +45,9 @@ void nts::Output::display()
         std::cout << "0" << std::endl;
     else if (value == nts::True)
         std::cout << "1" << std::endl;
+}
+
+std::string nts::Output::getName()
+{
+    return name;
 }
