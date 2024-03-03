@@ -37,7 +37,7 @@ nts::Tristate nts::Nand::compute(std::size_t pin)
     if (pairn == verif)
         otherVerif++;
     if ((pin - 1) < 0 || (pin - 1) > 2)
-        throw Errors("Pin pas bon du tout");
+        throw Errors("Pin pas bon du tout!");
     if ((pin - 1) == 2) {
         if (set[0].pin.first == nullptr || set[1].pin.first == nullptr)
             throw Errors("Une des pin input de la gate n'est pas reliée à un composant.");
