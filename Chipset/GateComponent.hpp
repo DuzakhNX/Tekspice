@@ -58,6 +58,11 @@ namespace nts
         Tristate compute(std::size_t pin) override {
             if ((pin - 1) < 0 || (pin - 1) > 13)
                 throw Errors("Pin pas bon du tout!");
+            std::pair<std::string, std::size_t> pairn = std::make_pair(name, pin);
+            if (otherVerif != 0)
+                return nts::Undefined;
+            if (pairn == verif)
+                otherVerif++;
             if (N == 0) {
                 if ((pin - 1) >= 0 && (pin - 1) <= 2) {
                     return gate[0].compute(pin);
@@ -87,6 +92,11 @@ namespace nts
         }
 
         void simulate(std::size_t) {}
+
+        std::string getName() override {
+            return name;
+        }
+
         std::string name;
 
     private:

@@ -15,7 +15,6 @@
 #include <cstring>
 #include "./Error/Errors.hpp"
 extern int ret;
-
 namespace nts
 {
     enum Tristate
@@ -31,6 +30,7 @@ namespace nts
         virtual void simulate(std::size_t tick) = 0;
         virtual nts::Tristate compute(std::size_t pin) = 0;
         virtual void setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin) = 0;
+        virtual std::string getName() = 0;
     };
 
     struct Pin
@@ -57,5 +57,8 @@ namespace nts
         }
     };
 }
+
+extern std::pair<std::string, std::size_t> verif;
+extern int otherVerif;
 
 #endif /* !ICOMPONENT_HPP_ */

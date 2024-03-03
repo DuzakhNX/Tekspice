@@ -21,6 +21,7 @@ namespace nts
         Tristate compute(std::size_t) override;
         void simulate(std::size_t) {};
         void display();
+        std::string getName() override;
         std::string name;
         Tristate value;
     private:

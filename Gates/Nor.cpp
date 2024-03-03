@@ -22,6 +22,9 @@ void nts::Nor::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
 {
     if ((pin - 1) < 0 || (pin - 1) > 2)
         throw Errors("Pin pas bon du tout");
+    if (set[pin - 1].pin.first != nullptr) {
+        return;
+    }
     set[pin - 1].pin.first = &other;
     set[pin - 1].pin.second = otherPin;
 }
@@ -29,6 +32,11 @@ void nts::Nor::setLink(std::size_t pin, IComponent &other, std::size_t otherPin)
 nts::Tristate nts::Nor::compute(std::size_t pin)
 {
     Tristate value = Undefined;
+    std::pair<std::string, std::size_t> pairn = std::make_pair(name, pin);
+    if (otherVerif != 0)
+        return value;
+    if (pairn == verif)
+        otherVerif++;
     if ((pin - 1) < 0 || (pin - 1) > 2)
         throw Errors("Pin pas bon du tout");
     if ((pin - 1) == 2) {
@@ -44,4 +52,9 @@ nts::Tristate nts::Nor::compute(std::size_t pin)
             value = nts::True;
     }
     return value;
+}
+
+std::string nts::Nor::getName()
+{
+    return name;
 }

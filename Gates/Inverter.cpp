@@ -21,6 +21,8 @@ void nts::Inverter::setLink(std::size_t pin, IComponent &other, std::size_t othe
 {
     if ((pin - 1) < 0 || (pin - 1) > 1)
         throw Errors("Pin pas bon du tout");
+    if (set[pin - 1].pin.first != nullptr)
+        return;
     set[pin - 1].pin.first = &other;
     set[pin - 1].pin.second = otherPin;
 }
@@ -28,11 +30,15 @@ void nts::Inverter::setLink(std::size_t pin, IComponent &other, std::size_t othe
 nts::Tristate nts::Inverter::compute(std::size_t pin)
 {
     Tristate value = Undefined;
+    std::pair<std::string, std::size_t> pairn = std::make_pair(name, pin);
+    if (otherVerif != 0)
+        return value;
+    if (pairn == verif)
+        otherVerif++;
     if ((pin - 1) < 0 || (pin - 1) > 1)
         throw Errors("Pin pas bon du tout");
     if ((pin - 1) == 1) {
         if (set[0].pin.first == nullptr) {
-            std::cout << pin << std::endl;
             throw Errors("Une des pin input de la gate n'est pas reliée à un composant");
         }
         if (set[0].pin.first->compute(set[0].pin.second) == nts::True)
@@ -43,4 +49,9 @@ nts::Tristate nts::Inverter::compute(std::size_t pin)
             value = nts::Undefined;
     }
     return value;
+}
+
+std::string nts::Inverter::getName()
+{
+    return name;
 }

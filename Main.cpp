@@ -8,6 +8,8 @@
 #include "./Parsing/Parser.hpp"
 using namespace nts;
 int ret;
+std::pair<std::string, std::size_t> verif;
+int otherVerif;
 
 int main(int ac, char **av)
 {
