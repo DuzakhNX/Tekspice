@@ -33,7 +33,7 @@ nts::Tristate nts::Nor::compute(std::size_t pin)
 {
     Tristate value = Undefined;
     std::pair<std::string, std::size_t> pairn = std::make_pair(name, pin);
-    if (otherVerif != 0)
+    if (otherVerif > 2)
         return value;
     if (pairn == verif)
         otherVerif++;
