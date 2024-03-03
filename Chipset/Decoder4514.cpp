@@ -56,7 +56,7 @@ nts::Tristate nts::Decoder4514::compute(std::size_t pin)
     Tristate value = Undefined;
     std::pair<std::string, std::size_t> pairn = std::make_pair(name, pin);
     if (otherVerif != 0)
-        return value;
+        return nts::False;
     if (pairn == verif)
         otherVerif++;
     if ((pin - 1) < 0 || (pin - 1) == 11 || (pin - 1) >= 23)

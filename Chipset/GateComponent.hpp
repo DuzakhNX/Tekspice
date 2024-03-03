@@ -59,7 +59,7 @@ namespace nts
             if ((pin - 1) < 0 || (pin - 1) > 13)
                 throw Errors("Pin pas bon du tout!");
             std::pair<std::string, std::size_t> pairn = std::make_pair(name, pin);
-            if (otherVerif != 0)
+            if (otherVerif >  2)
                 return nts::Undefined;
             if (pairn == verif)
                 otherVerif++;
